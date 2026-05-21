@@ -1,0 +1,732 @@
+{
+    "meta": {
+        "titulo": "Encuesta sobre Arquitecturas en Servicios REST con Node.js",
+        "descripcion": "Instrumento para evaluar percepciones sobre complejidad estructural, mantenibilidad y rendimiento.",
+        "escalas": {
+            "likert_acuerdo": [
+                {
+                    "value": "1",
+                    "label": "Totalmente en desacuerdo"
+                },
+                {
+                    "value": "2",
+                    "label": "En desacuerdo"
+                },
+                {
+                    "value": "3",
+                    "label": "Neutral"
+                },
+                {
+                    "value": "4",
+                    "label": "De acuerdo"
+                },
+                {
+                    "value": "5",
+                    "label": "Totalmente de acuerdo"
+                }
+            ],
+            "frecuencia": [
+                {
+                    "value": "1",
+                    "label": "Nunca"
+                },
+                {
+                    "value": "2",
+                    "label": "Raramente"
+                },
+                {
+                    "value": "3",
+                    "label": "Ocasionalmente"
+                },
+                {
+                    "value": "4",
+                    "label": "Frecuentemente"
+                },
+                {
+                    "value": "5",
+                    "label": "Siempre"
+                }
+            ],
+            "dificultad": [
+                {
+                    "value": "1",
+                    "label": "Mucho más difícil"
+                },
+                {
+                    "value": "2",
+                    "label": "Más difícil"
+                },
+                {
+                    "value": "3",
+                    "label": "Similar"
+                },
+                {
+                    "value": "4",
+                    "label": "Más fácil"
+                },
+                {
+                    "value": "5",
+                    "label": "Mucho más fácil"
+                }
+            ],
+            "interes": [
+                {
+                    "value": "1",
+                    "label": "Nada interesante"
+                },
+                {
+                    "value": "2",
+                    "label": "Poco interesante"
+                },
+                {
+                    "value": "3",
+                    "label": "Neutral"
+                },
+                {
+                    "value": "4",
+                    "label": "Interesante"
+                },
+                {
+                    "value": "5",
+                    "label": "Muy interesante"
+                }
+            ],
+            "archivos": [
+                {
+                    "value": "1",
+                    "label": "1 a 2 archivos"
+                },
+                {
+                    "value": "2",
+                    "label": "3 a 4 archivos"
+                },
+                {
+                    "value": "3",
+                    "label": "5 a 6 archivos"
+                },
+                {
+                    "value": "4",
+                    "label": "7 a 10 archivos"
+                },
+                {
+                    "value": "5",
+                    "label": "Más de 10 archivos"
+                }
+            ]
+        }
+    },
+    "secciones": [
+        {
+            "id": "N0",
+            "tipo": "nota",
+            "level": "warning",
+            "lines": [
+                "La encuesta es anónima. Los datos se usarán exclusivamente con fines académicos."
+            ]
+        },
+        {
+            "id": "N1",
+            "tipo": "nota",
+            "level": "info",
+            "lines": [
+                "**Objetivo:** recopilar información de profesionales sobre prácticas arquitectónicas en servicios REST con Node.js/Express.",
+                "Las respuestas permiten contrastar hipótesis de investigación sobre **complejidad estructural**, mantenibilidad y rendimiento.",
+                "La encuesta es anónima y de uso exclusivamente académico."
+            ]
+        },
+        {
+            "id": "N2",
+            "tipo": "nota",
+            "level": "warning",
+            "lines": [
+                "**Complejidad estructural:** Nivel de organización del sistema en términos de cantidad de archivos, capas, dependencias y fragmentación del código.",
+                "**Mantenibilidad:** Facilidad con la que un sistema puede ser modificado, corregido o extendido.",
+                "**Carga cognitiva:** Esfuerzo mental requerido para comprender el funcionamiento del sistema.",
+                "**Onboarding:** Proceso de incorporación de nuevos desarrolladores al proyecto, incluyendo aprendizaje de arquitectura, herramientas y prácticas.",
+                "**Acoplamiento:** Nivel de dependencia entre módulos o componentes del sistema.",
+                "**Cohesión:** Grado en que los elementos dentro de un módulo están relacionados entre sí.",
+                "**Event loop:** Mecanismo de Node.js que permite manejar operaciones asincrónicas en un solo hilo de ejecución.",
+                "**Arquitectura tipo Java _(en este contexto)_:** Enfoque basado en clases, capas y patrones como inyección de dependencias, común en lenguajes orientados a objetos."
+            ]
+        },
+        {
+            "id": "S1",
+            "nombre": "Perfil del participante",
+            "tipo": "pregunta"
+        },
+        {
+            "id": "S2",
+            "nombre": "Complejidad estructural",
+            "tipo": "pregunta"
+        },
+        {
+            "id": "S3",
+            "nombre": "Comprensión y carga cognitiva",
+            "tipo": "pregunta",
+            "visible": false
+        },
+        {
+            "id": "S4",
+            "nombre": "Mantenibilidad",
+            "tipo": "pregunta"
+        },
+        {
+            "id": "S5",
+            "nombre": "Onboarding",
+            "tipo": "pregunta",
+            "visible": false
+        },
+        {
+            "id": "S6",
+            "nombre": "Rendimiento y modelo de ejecución",
+            "tipo": "pregunta"
+        },
+        {
+            "id": "S7",
+            "nombre": "Percepción sobre la solución propuesta",
+            "tipo": "pregunta"
+        },
+        {
+            "id": "S8",
+            "nombre": "Preguntas abiertas",
+            "tipo": "pregunta"
+        }
+    ],
+    "preguntas": [
+        {
+            "id": "S1P1",
+            "seccionId": "S1",
+            "pregunta": "Años de experiencia desarrollando software",
+            "tipo": "single_choice",
+            "opciones": [
+                {
+                    "value": "1",
+                    "label": "Menos de 2 años"
+                },
+                {
+                    "value": "2",
+                    "label": "De 2 a 5 años"
+                },
+                {
+                    "value": "3",
+                    "label": "De 6 a 10 años"
+                },
+                {
+                    "value": "4",
+                    "label": "Más de 10 años"
+                }
+            ]
+        },
+        {
+            "id": "S1P2",
+            "seccionId": "S1",
+            "pregunta": "Años de experiencia específica con Node.js",
+            "tipo": "single_choice",
+            "opciones": [
+                {
+                    "value": "1",
+                    "label": "Menos de 1 año"
+                },
+                {
+                    "value": "2",
+                    "label": "De 1 a 3 años"
+                },
+                {
+                    "value": "3",
+                    "label": "De 4 a 6 años"
+                },
+                {
+                    "value": "4",
+                    "label": "Más de 6 años"
+                }
+            ]
+        },
+        {
+            "id": "S1P3",
+            "seccionId": "S1",
+            "pregunta": "Rol principal en los proyectos actuales",
+            "tipo": "single_choice",
+            "opciones": [
+                {
+                    "value": "1",
+                    "label": "Backend"
+                },
+                {
+                    "value": "2",
+                    "label": "Fullstack"
+                },
+                {
+                    "value": "3",
+                    "label": "Team Lead"
+                },
+                {
+                    "value": "4",
+                    "label": "Arquitecto"
+                }
+            ]
+        },
+        {
+            "id": "S1P4",
+            "seccionId": "S1",
+            "pregunta": "Frecuencia de exposición a arquitecturas tipo Java en Node.js",
+            "descripcion": "En tus proyectos con Node.js/Express, ¿con qué frecuencia te has encontrado con arquitecturas que **intentan replicar patrones de lenguajes como Java** _(ej. uso intensivo de clases e interfaces, inyección de dependencia con contenedores, factories)_?",
+            "tipo": "single_choice",
+            "escalaName": "frecuencia"
+        },
+        {
+            "id": "S2P1",
+            "seccionId": "S2",
+            "pregunta": "Tipo de organización arquitectónica predominante",
+            "descripcion": "En los proyectos Node.js en los que has trabajado, ¿qué tipo de organización **arquitectónica has observado con mayor frecuencia**?",
+            "tipo": "single_choice",
+            "opciones": [
+                {
+                    "value": "1",
+                    "label": "Arquitectura en capas _(controllers, services, repositories)_"
+                },
+                {
+                    "value": "2",
+                    "label": "Arquitectura por dominios o por features _(agrupación por dominio con sus propios controllers, services y modelos)_"
+                },
+                {
+                    "value": "3",
+                    "label": "Arquitectura por casos de uso _(vertical slice, organización por funcionalidad como queries, commands o handlers)_"
+                },
+                {
+                    "value": "4",
+                    "label": "No estoy seguro"
+                },
+                {
+                    "value": "5",
+                    "label": "Otro"
+                }
+            ]
+        },
+        {
+            "id": "S2P2",
+            "seccionId": "S2",
+            "pregunta": "Forma de implementación de componentes",
+            "descripcion": "En los proyectos Node.js en los que has trabajado, ¿**cómo se implementan** los siguientes componentes? _(puedes marcar varias opciones)_",
+            "tipo": "multiple_choice",
+            "opciones": [
+                {
+                    "value": "1",
+                    "label": "Controllers como funciones"
+                },
+                {
+                    "value": "2",
+                    "label": "Controllers como metodos de clases"
+                },
+                {
+                    "value": "3",
+                    "label": "Services como funciones"
+                },
+                {
+                    "value": "4",
+                    "label": "Services como metodos de clases"
+                },
+                {
+                    "value": "5",
+                    "label": "Handlers/Queries como funciones (vertical slice)"
+                },
+                {
+                    "value": "6",
+                    "label": "Handlers/Queries como metodos de clases (vertical slice)"
+                },
+                {
+                    "value": "7",
+                    "label": "Mezcla según el caso"
+                },
+                {
+                    "value": "8",
+                    "label": "No estoy seguro"
+                },
+                {
+                    "value": "9",
+                    "label": "Otro"
+                }
+            ]
+        },
+        {
+            "id": "S2P3a",
+            "seccionId": "S2",
+            "pregunta": "Cantidad de directorios en el nivel principal del código fuente",
+            "descripcion": "En los proyectos Node.js en los que has trabajado, ¿cuántos directorios suele haber en el nivel principal donde reside el código fuente? _(por ejemplo: dentro de src/: modules, controllers, services, utils => ancho es 4)_",
+            "tipo": "single_choice",
+            "opciones": [
+                {
+                    "value": "1",
+                    "label": "1-3 directorios"
+                },
+                {
+                    "value": "2",
+                    "label": "4-6 directorios"
+                },
+                {
+                    "value": "3",
+                    "label": "7-10 directorios"
+                },
+                {
+                    "value": "4",
+                    "label": "Más de 10 directorios"
+                },
+                {
+                    "value": "5",
+                    "label": "No estoy seguro"
+                },
+                {
+                    "value": "6",
+                    "label": "Otro"
+                }
+            ]
+        },
+        {
+            "id": "S2P3b",
+            "seccionId": "S2",
+            "pregunta": "Ancho máximo del árbol de directorios",
+            "descripcion": "Considerando todo el proyecto (no solo la raíz), ¿cuál es el mayor número de directorios que has tenido en un mismo nivel? _(por ejemplo: dentro de src/modules/ hay 15 módulos => el ancho es 15)_",
+            "tipo": "single_choice",
+            "opciones": [
+                {
+                    "value": "1",
+                    "label": "1-5 directorios"
+                },
+                {
+                    "value": "2",
+                    "label": "6-10 directorios"
+                },
+                {
+                    "value": "3",
+                    "label": "11-20 directorios"
+                },
+                {
+                    "value": "4",
+                    "label": "Más de 20 directorios"
+                },
+                {
+                    "value": "5",
+                    "label": "No estoy seguro"
+                },
+                {
+                    "value": "6",
+                    "label": "Otro"
+                }
+            ]
+        },
+        {
+            "id": "S2P3c",
+            "seccionId": "S2",
+            "pregunta": "Profundidad máxima de directorios",
+            "descripcion": "En los proyectos Node.js en los que has trabajado, ¿cuál suele ser la profundidad máxima de carpetas dentro del proyecto? _(por ejemplo: src/modules/user/controllers = la profundidad es 4)_",
+            "tipo": "single_choice",
+            "opciones": [
+                {
+                    "value": "1",
+                    "label": "3 niveles"
+                },
+                {
+                    "value": "2",
+                    "label": "4 niveles"
+                },
+                {
+                    "value": "3",
+                    "label": "5 niveles"
+                },
+                {
+                    "value": "4",
+                    "label": "6 niveles o más"
+                },
+                {
+                    "value": "5",
+                    "label": "No estoy seguro"
+                },
+                {
+                    "value": "6",
+                    "label": "Otro"
+                }
+            ]
+        },
+        {
+            "id": "S2P4",
+            "seccionId": "S2",
+            "pregunta": "Fragmentación para implementar un servicio REST simple",
+            "descripcion": "Para implementar un **servicio REST simple** _(ej. GET /api/user/:id obtener un usuario por ID)_ en una arquitectura con múltiples capas, ¿cuál es el **número promedio de archivos** que necesitas crear o modificar? _(types, clases, metodos, funciones, configuraciones y otros)_",
+            "tipo": "single_choice",
+            "escalaName": "archivos"
+        },
+        {
+            "id": "S2P5",
+            "seccionId": "S2",
+            "pregunta": "Fragmentación en un servicio REST con lógica de negocio moderada/alta",
+            "descripcion": "Para implementar un **servicio REST moderado/alto**, con validaciones reglas de negocio y acceso a datos _(ej. POST /api/user crear un usuario con validaciones y persistencia)_, ¿cuál es el número promedio de archivos que necesitas crear o modificar?",
+            "tipo": "single_choice",
+            "escalaName": "archivos"
+        },
+        {
+            "id": "S2P6",
+            "seccionId": "S2",
+            "pregunta": "Dispersión de la lógica de negocio",
+            "descripcion": "¿Con qué frecuencia la implementación de una funcionalidad de negocio se encuentra **fragmentada en múltiples archivos y carpetas**, **dificultando su rastreo**?",
+            "tipo": "single_choice",
+            "escalaName": "frecuencia"
+        },
+        {
+            "id": "S2P7",
+            "seccionId": "S2",
+            "pregunta": "Familiaridad con métricas de complejidad",
+            "descripcion": "¿Estás **familiarizado con métricas** de complejidad como CBO, DIT, LCOM, etc.?",
+            "tipo": "single_choice",
+            "opciones": [
+                {
+                    "value": "1",
+                    "label": "Sí"
+                },
+                {
+                    "value": "2",
+                    "label": "No"
+                }
+            ]
+        },
+        {
+            "id": "S2P8",
+            "seccionId": "S2",
+            "pregunta": "Patrones de complejidad observados",
+            "descripcion": "¿En los proyectos con Node.js qué patrones has podido identificar?",
+            "tipo": "multiple_choice",
+            "opciones": [
+                {
+                    "value": "0",
+                    "label": "Ninguno"
+                },
+                {
+                    "value": "1",
+                    "label": "Alto acoplamiento entre objetos **(CBO)**"
+                },
+                {
+                    "value": "2",
+                    "label": "Árbol de herencia profundo **(DIT)**"
+                },
+                {
+                    "value": "3",
+                    "label": "Falta de cohesión en métodos **(LCOM)**"
+                },
+                {
+                    "value": "4",
+                    "label": "Métodos ponderados por clase **(WMC)**"
+                },
+                {
+                    "value": "5",
+                    "label": "Alto número de hijos **(NOC)**"
+                },
+                {
+                    "value": "6",
+                    "label": "Alta respuesta para una clase **(RFC)**"
+                }
+            ]
+        },
+        {
+            "id": "S3P1",
+            "seccionId": "S3",
+            "pregunta": "Carga cognitiva",
+            "descripcion": "En proyectos Node.js **con arquitecturas complejas** _(múltiples capas, por dominio, clases y dependencias)_, la arquitectura **reduce la carga cognitiva** necesaria para entender el sistema.",
+            "tipo": "single_choice",
+            "escalaName": "likert_acuerdo"
+        },
+        {
+            "id": "S3P2",
+            "seccionId": "S3",
+            "pregunta": "Comprensión en arquitecturas orientadas a objetos",
+            "descripcion": "¿Cómo calificarías el **esfuerzo requerido para comprender** un proyecto Node.js que utiliza **un enfoque muy orientado a objetos** _(clases, capas)_, en comparación con uno más funcional o directo?",
+            "tipo": "single_choice",
+            "escalaName": "dificultad"
+        },
+        {
+            "id": "S4P1",
+            "seccionId": "S4",
+            "pregunta": "Mantenibilidad general",
+            "descripcion": "La arquitectura en proyectos Node.js con **múltiples capas y alta estructuración facilita realizar cambios** en el sistema.",
+            "tipo": "single_choice",
+            "escalaName": "likert_acuerdo"
+        },
+        {
+            "id": "S4P2",
+            "seccionId": "S4",
+            "pregunta": "Tiempo para implementar un servicio simple en tu último proyecto Node.js",
+            "descripcion": "En tu último proyecto Node.js en el que hayas trabajado, ¿cuánto **tiempo te tomó aproximadamente implementar un endpoint sencillo** tipo 'Get User' (lectura básica, sin lógica compleja)?",
+            "tipo": "single_choice",
+            "opciones": [
+                {
+                    "value": "1",
+                    "label": "Menos de 30 minutos"
+                },
+                {
+                    "value": "2",
+                    "label": "Entre 30 minutos y 1 hora"
+                },
+                {
+                    "value": "3",
+                    "label": "Entre 1 y 2 horas"
+                },
+                {
+                    "value": "4",
+                    "label": "Más de 2 horas"
+                },
+                {
+                    "value": "5",
+                    "label": "No aplica / No he trabajado en un proyecto reciente"
+                },
+                {
+                    "value": "6",
+                    "label": "No estoy seguro"
+                }
+            ]
+        },
+        {
+            "id": "S4P3",
+            "seccionId": "S4",
+            "pregunta": "Tiempo para implementar un servicio complejo en tu último proyecto Node.js",
+            "descripcion": "En ese mismo proyecto, ¿cuánto **tiempo te tomó implementar un servicio con lógica más compleja** (validaciones, integración con otros servicios, reglas de negocio)?",
+            "tipo": "single_choice",
+            "opciones": [
+                {
+                    "value": "1",
+                    "label": "Menos de 2 horas"
+                },
+                {
+                    "value": "2",
+                    "label": "Entre 2 y 4 horas"
+                },
+                {
+                    "value": "3",
+                    "label": "Entre 4 y 8 horas"
+                },
+                {
+                    "value": "4",
+                    "label": "Más de 1 día"
+                },
+                {
+                    "value": "5",
+                    "label": "No aplica / No he trabajado en un proyecto reciente"
+                },
+                {
+                    "value": "6",
+                    "label": "No estoy seguro"
+                }
+            ]
+        },
+        {
+            "id": "S5P1",
+            "seccionId": "S5",
+            "pregunta": "Onboarding de nuevos desarrolladores",
+            "descripcion": "En tu experiencia, el **onboarding de nuevos desarrolladores** en proyectos Node.js con alta complejidad estructural **es más lento** que en proyectos con una estructura más simple.",
+            "tipo": "single_choice",
+            "escalaName": "likert_acuerdo"
+        },
+        {
+            "id": "S6P1",
+            "seccionId": "S6",
+            "pregunta": "Conocimiento del event loop",
+            "descripcion": "¿Qué tan familiarizado estás con el funcionamiento del **event loop en Node.js**?",
+            "tipo": "single_choice",
+            "opciones": [
+                {
+                    "value": "1",
+                    "label": "No lo conozco"
+                },
+                {
+                    "value": "2",
+                    "label": "Tengo una idea básica"
+                },
+                {
+                    "value": "3",
+                    "label": "Lo entiendo a nivel práctico"
+                },
+                {
+                    "value": "4",
+                    "label": "Lo entiendo en profundidad"
+                }
+            ]
+        },
+        {
+            "id": "S6P2",
+            "seccionId": "S6",
+            "pregunta": "Uso de tareas intensivas en CPU",
+            "descripcion": "En tus proyectos Node.js, ¿con qué frecuencia **trabajas con tareas intensivas en CPU** (por ejemplo: procesamiento de archivos, cifrado, cálculos complejos)?",
+            "tipo": "single_choice",
+            "escalaName": "frecuencia"
+        },
+        {
+            "id": "S6P3",
+            "seccionId": "S6",
+            "pregunta": "Bloqueo del event loop",
+            "descripcion": "¿Has identificado situaciones en las que **tareas síncronas o intensivas en CPU** en Node.js **han degradado la capacidad de respuesta** del sistema?",
+            "tipo": "single_choice",
+            "escalaName": "frecuencia"
+        },
+        {
+            "id": "S6P4",
+            "seccionId": "S6",
+            "pregunta": "Estrategias para evitar bloqueo",
+            "descripcion": "¿Qué estrategias has utilizado **para evitar el bloqueo del event loop** en Node.js?",
+            "tipo": "multiple_choice",
+            "opciones": [
+                {
+                    "value": "1",
+                    "label": "Uso de Worker Threads"
+                },
+                {
+                    "value": "2",
+                    "label": "Delegar tareas a servicios externos / microservicios"
+                },
+                {
+                    "value": "3",
+                    "label": "Uso de colas (jobs asíncronos)"
+                },
+                {
+                    "value": "4",
+                    "label": "Optimización del código (evitar operaciones síncronas)"
+                },
+                {
+                    "value": "5",
+                    "label": "No he aplicado ninguna estrategia"
+                },
+                {
+                    "value": "6",
+                    "label": "No estoy seguro"
+                },
+                {
+                    "value": "7",
+                    "label": "Otro"
+                }
+            ]
+        },
+        {
+            "id": "S7P1",
+            "seccionId": "S7",
+            "pregunta": "Causas de los problemas arquitectónicos",
+            "descripcion": "¿Consideras que la **falta de lineamientos arquitectónicos claros y adaptados a Node.js** contribuye a los problemas mencionados?",
+            "tipo": "single_choice",
+            "escalaName": "likert_acuerdo"
+        },
+        {
+            "id": "S7P2",
+            "seccionId": "S7",
+            "pregunta": "Interés en la propuesta",
+            "descripcion": "¿Qué impacto consideras que tendría una arquitectura basada en **enfoque funcional**, **simplicidad estructural** y **uso de Worker Threads** en el manejo de **tareas intensivas en CPU** en servicios REST con Node.js?",
+            "tipo": "single_choice",
+            "escalaName": "interes"
+        },
+        {
+            "id": "S8P1",
+            "seccionId": "S8",
+            "pregunta": "¿Consideras que un enfoque más funcional simplificaría el sistema? ¿Por qué?",
+            "tipo": "text"
+        },
+        {
+            "id": "S8P2",
+            "seccionId": "S8",
+            "pregunta": "¿Qué problemas arquitectónicos has enfrentado en proyectos Node.js que no fueron cubiertos?",
+            "tipo": "text"
+        }
+    ]
+}

@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ACS API · Service Performance Tester</title>
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Consolas', 'Menlo', monospace; background: #0d1520; color: #cdd6e0; min-height: 100vh; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0d1520; }
+    ::-webkit-scrollbar-thumb { background: #2c3e50; border-radius: 3px; }
+    input:focus { outline: 1px solid #4f86c6; }
+    button:active { transform: scale(0.97); }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { createContext, useContext, useReducer, useState } = React;
+
+    // ──────────────────────────────────────────────
+    // Global store (Context + useReducer)
+    // ──────────────────────────────────────────────
+    const StoreContext = createContext(null);
+
+    const initialState = { calls: [] };
+
+    function reducer(state, action) {
+      switch (action.type) {
+        case 'ADD_CALL':
+          return { ...state, calls: [...state.calls, action.payload] };
+        case 'CLEAR':
+          return initialState;
+        default:
+          return state;
+      }
+    }
+
+    function StoreProvider({ children }) {
+      const [state, dispatch] = useReducer(reducer, initialState);
+      return (
+        <StoreContext.Provider value={{ state, dispatch }}>
+          {children}
+        </StoreContext.Provider>
+      );
+    }
+
+    function useStore() { return useContext(StoreContext); }
+
+    // ──────────────────────────────────────────────
+    // Services catalog
+    // ──────────────────────────────────────────────
+    const SERVICES = [
+      { name: 'Health',          url: '/api/v1/health',           method: 'GET' },
+      { name: 'Health Admin',    url: '/api/v1/health-admin',     method: 'GET' },
+      { name: 'Plans List',      url: '/api/v1/orchestrator/',    method: 'GET' },
+      { name: 'Test Query',      url: '/api/v1/test-query',       method: 'GET' },
+    ];
+
+    const PANEL_META = [
+      { label: 'Panel A', color: '#4f86c6' },
+      { label: 'Panel B', color: '#e07b39' },
+      { label: 'Panel C', color: '#5cb85c' },
+      { label: 'Panel D', color: '#a05cc6' },
+    ];
+
+    // ──────────────────────────────────────────────
+    // Component: ServicePanel
+    // ──────────────────────────────────────────────
+    function ServicePanel({ panelIndex, apiBase }) {
+      const { dispatch } = useStore();
+      const [loading, setLoading] = useState({});
+      const { label, color } = PANEL_META[panelIndex];
+
+      async function callService(service) {
+        setLoading(prev => ({ ...prev, [service.url]: true }));
+        const startTime = Date.now();
+        let endTime, status, statusCode;
+        try {
+          const res = await fetch(`${apiBase}${service.url}`);
+          endTime = Date.now();
+          status = res.ok ? 'success' : 'error';
+          statusCode = res.status;
+        } catch {
+          endTime = Date.now();
+          status = 'error';
+          statusCode = 0;
+        }
+        dispatch({
+          type: 'ADD_CALL',
+          payload: {
+            id: `${panelIndex}-${startTime}-${Math.random().toString(36).slice(2)}`,
+            panelIndex,
+            panelLabel: label,
+            color,
+            service,
+            startTime,
+            endTime,
+            duration: endTime - startTime,
+            status,
+            statusCode,
+          },
+        });
+        setLoading(prev => ({ ...prev, [service.url]: false }));
+      }
+
+      return (
+        <div style={{
+          border: `2px solid ${color}`,
+          borderRadius: 10,
+          padding: 14,
+          background: '#131f30',
+        }}>
+          <div style={{
+            color,
+            fontWeight: 'bold',
+            fontSize: 14,
+            borderBottom: `1px solid ${color}44`,
+            paddingBottom: 8,
+            marginBottom: 10,
+            display: 'flex',
+            alignItems: 'center',
+            gap: 6,
+          }}>
+            <span style={{ fontSize: 10, background: color, borderRadius: '50%', width: 8, height: 8, display: 'inline-block' }}></span>
+            {label}
+          </div>
+
+          {SERVICES.map(service => {
+            const busy = !!loading[service.url];
+            return (
+              <div key={service.url} style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                marginBottom: 8,
+                gap: 8,
+              }}>
+                <div style={{ fontSize: 12, color: '#b0bdc8', flexGrow: 1, lineHeight: 1.4 }}>
+                  <span style={{
+                    color: '#5fa0c8',
+                    fontSize: 10,
+                    fontWeight: 'bold',
+                    background: '#1a2a3a',
+                    padding: '1px 4px',
+                    borderRadius: 3,
+                    marginRight: 5,
+                  }}>{service.method}</span>
+                  {service.name}
+                </div>
+                <button
+                  onClick={() => callService(service)}
+                  disabled={busy}
+                  style={{
+                    background: busy ? '#2c3e50' : color,
+                    color: busy ? '#666' : '#fff',
+                    border: 'none',
+                    borderRadius: 5,
+                    padding: '4px 12px',
+                    cursor: busy ? 'not-allowed' : 'pointer',
+                    fontSize: 11,
+                    fontFamily: 'inherit',
+                    minWidth: 56,
+                    transition: 'background 0.15s',
+                    flexShrink: 0,
+                  }}>
+                  {busy ? '···' : 'Call'}
+                </button>
+              </div>
+            );
+          })}
+        </div>
+      );
+    }
+
+    // ──────────────────────────────────────────────
+    // Component: Timeline
+    // ──────────────────────────────────────────────
+    function Timeline() {
+      const { state, dispatch } = useStore();
+      const { calls } = state;
+
+      if (calls.length === 0) {
+        return (
+          <div style={{
+            background: '#131f30',
+            borderRadius: 10,
+            padding: 32,
+            textAlign: 'center',
+            color: '#3a4f62',
+            fontSize: 13,
+            border: '1px dashed #1e3248',
+          }}>
+            Usa los botones <strong style={{ color: '#4f86c6' }}>Call</strong> en los panels para registrar llamadas y visualizarlas aquí.
+          </div>
+        );
+      }
+
+      const minStart  = Math.min(...calls.map(c => c.startTime));
+      const maxEnd    = Math.max(...calls.map(c => c.endTime));
+      const totalSpan = Math.max(maxEnd - minStart, 1);
+      const BAR_W     = 560;          // px — barra de timeline
+
+      // Stats por servicio
+      const statsByService = {};
+      calls.forEach(c => {
+        if (!statsByService[c.service.name]) {
+          statsByService[c.service.name] = { all: [], byPanel: {} };
+        }
+        statsByService[c.service.name].all.push(c);
+        if (!statsByService[c.service.name].byPanel[c.panelLabel]) {
+          statsByService[c.service.name].byPanel[c.panelLabel] = [];
+        }
+        statsByService[c.service.name].byPanel[c.panelLabel].push(c);
+      });
+
+      function stats(items) {
+        const ok = items.filter(c => c.status === 'success');
+        if (!ok.length) return { avg: null, min: null, max: null, n: items.length };
+        const durs = ok.map(c => c.duration);
+        return {
+          avg: Math.round(durs.reduce((a, b) => a + b, 0) / durs.length),
+          min: Math.min(...durs),
+          max: Math.max(...durs),
+          n: items.length,
+        };
+      }
+
+      const fmt = v => v !== null ? `${v}ms` : '–';
+
+      return (
+        <div style={{ background: '#131f30', borderRadius: 10, padding: 16 }}>
+
+          {/* Header */}
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
+            <span style={{ color: '#7aafcc', fontSize: 14, fontWeight: 'bold' }}>
+              Timeline · {calls.length} llamada{calls.length !== 1 ? 's' : ''}
+            </span>
+            <button
+              onClick={() => dispatch({ type: 'CLEAR' })}
+              style={{
+                background: '#7f1c1c',
+                color: '#fca5a5',
+                border: 'none',
+                borderRadius: 5,
+                padding: '4px 12px',
+                cursor: 'pointer',
+                fontSize: 11,
+                fontFamily: 'inherit',
+              }}>
+              Limpiar
+            </button>
+          </div>
+
+          {/* Eje de tiempo */}
+          <div style={{ overflowX: 'auto', paddingBottom: 4 }}>
+            <div style={{ minWidth: BAR_W + 260 }}>
+
+              {/* Regla */}
+              <div style={{ display: 'flex', alignItems: 'center', marginBottom: 6 }}>
+                <div style={{ width: 240, flexShrink: 0 }}></div>
+                <div style={{ width: BAR_W, position: 'relative', height: 16 }}>
+                  {[0, 0.25, 0.5, 0.75, 1].map(p => (
+                    <span key={p} style={{
+                      position: 'absolute',
+                      left: `${p * 100}%`,
+                      transform: 'translateX(-50%)',
+                      color: '#2e4357',
+                      fontSize: 10,
+                    }}>{Math.round(p * totalSpan)}ms</span>
+                  ))}
+                </div>
+              </div>
+
+              {/* Filas de llamadas */}
+              {calls.map(call => {
+                const leftPct  = ((call.startTime - minStart) / totalSpan) * 100;
+                const widthPct = (call.duration / totalSpan) * 100;
+                const barColor = call.status === 'error' ? '#b91c1c' : call.color;
+                const callAt   = new Date(call.startTime).toLocaleTimeString('es-BO', { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit', fractionalSecondDigits: 3 });
+
+                return (
+                  <div key={call.id} style={{ display: 'flex', alignItems: 'center', marginBottom: 5 }}>
+                    {/* Etiqueta izquierda */}
+                    <div style={{ width: 240, flexShrink: 0, display: 'flex', alignItems: 'center', gap: 6, paddingRight: 10, overflow: 'hidden' }}>
+                      <span style={{ color: call.color, fontSize: 9 }}>◆</span>
+                      <span style={{ color: '#a0b4c4', fontSize: 11, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                        {call.panelLabel}
+                      </span>
+                      <span style={{ color: '#4a6274', fontSize: 10, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                        {call.service.name}
+                      </span>
+                      <span style={{ color: '#2e4357', fontSize: 9, whiteSpace: 'nowrap', marginLeft: 'auto' }}>{callAt}</span>
+                    </div>
+
+                    {/* Barra */}
+                    <div style={{ width: BAR_W, position: 'relative', height: 20, background: '#0d1520', borderRadius: 4 }}>
+                      <div
+                        title={`${call.panelLabel} — ${call.service.name}\nInicio: +${call.startTime - minStart}ms\nDuración: ${call.duration}ms\nEstado: ${call.status} ${call.statusCode || ''}`}
+                        style={{
+                          position: 'absolute',
+                          left: `${leftPct}%`,
+                          width: `max(${widthPct}%, 6px)`,
+                          height: '100%',
+                          background: barColor,
+                          borderRadius: 4,
+                          opacity: 0.82,
+                          display: 'flex',
+                          alignItems: 'center',
+                          paddingLeft: 5,
+                          overflow: 'hidden',
+                        }}>
+                        <span style={{ color: '#fff', fontSize: 9, whiteSpace: 'nowrap' }}>{call.duration}ms</span>
+                      </div>
+                    </div>
+
+                    {/* Estado */}
+                    <div style={{
+                      width: 60,
+                      flexShrink: 0,
+                      paddingLeft: 8,
+                      fontSize: 10,
+                      color: call.status === 'error' ? '#f87171' : '#4ade80',
+                    }}>
+                      {call.status === 'error' ? `✗ ${call.statusCode || 'ERR'}` : `✓ ${call.statusCode}`}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Comparación por servicio */}
+          <div style={{ marginTop: 18, borderTop: '1px solid #1a2c3c', paddingTop: 14 }}>
+            <div style={{ color: '#7aafcc', fontSize: 12, marginBottom: 10, fontWeight: 'bold' }}>
+              Comparación por Servicio
+            </div>
+            {Object.entries(statsByService).map(([svcName, data]) => {
+              const global = stats(data.all);
+              return (
+                <div key={svcName} style={{ marginBottom: 12 }}>
+                  <div style={{ color: '#8cb8cc', fontSize: 12, marginBottom: 6 }}>
+                    {svcName}
+                    <span style={{ color: '#2e4357', fontSize: 10, marginLeft: 8 }}>
+                      global — n:{global.n}  avg:{fmt(global.avg)}  min:{fmt(global.min)}  max:{fmt(global.max)}
+                    </span>
+                  </div>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                    {PANEL_META.map(({ label, color }) => {
+                      const items = data.byPanel[label];
+                      if (!items) return null;
+                      const s = stats(items);
+                      return (
+                        <div key={label} style={{
+                          background: '#0d1520',
+                          border: `1px solid ${color}44`,
+                          borderRadius: 6,
+                          padding: '6px 10px',
+                          minWidth: 110,
+                        }}>
+                          <div style={{ color, fontSize: 11, fontWeight: 'bold', marginBottom: 3 }}>{label}</div>
+                          <div style={{ color: '#6a8294', fontSize: 10 }}>n: {s.n}</div>
+                          <div style={{ color: '#6a8294', fontSize: 10 }}>avg: {fmt(s.avg)}</div>
+                          <div style={{ color: '#6a8294', fontSize: 10 }}>min: {fmt(s.min)}</div>
+                          <div style={{ color: '#6a8294', fontSize: 10 }}>max: {fmt(s.max)}</div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      );
+    }
+
+    // ──────────────────────────────────────────────
+    // App root
+    // ──────────────────────────────────────────────
+    function App() {
+      const [apiBase, setApiBase] = useState('http://localhost:8080');
+
+      return (
+        <StoreProvider>
+          <div style={{ padding: 20, maxWidth: 1200, margin: '0 auto' }}>
+
+            {/* Header */}
+            <div style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 12,
+              marginBottom: 18,
+              borderBottom: '1px solid #1a2c3c',
+              paddingBottom: 14,
+            }}>
+              <div>
+                <div style={{ color: '#7aafcc', fontSize: 17, fontWeight: 'bold' }}>ACS API</div>
+                <div style={{ color: '#3a5568', fontSize: 11 }}>Service Performance Tester</div>
+              </div>
+              <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 8 }}>
+                <span style={{ color: '#3a5568', fontSize: 11 }}>API Base:</span>
+                <input
+                  value={apiBase}
+                  onChange={e => setApiBase(e.target.value.trimEnd())}
+                  style={{
+                    background: '#131f30',
+                    border: '1px solid #1e3248',
+                    color: '#a0b4c4',
+                    padding: '5px 10px',
+                    borderRadius: 5,
+                    fontSize: 12,
+                    fontFamily: 'inherit',
+                    width: 260,
+                  }}
+                  placeholder="http://localhost:8080"
+                />
+              </div>
+            </div>
+
+            {/* 4 panels — cuadrícula 2 × 2 */}
+            <div style={{
+              display: 'grid',
+              gridTemplateColumns: '1fr 1fr',
+              gap: 14,
+              marginBottom: 18,
+            }}>
+              {[0, 1, 2, 3].map(i => (
+                <ServicePanel key={i} panelIndex={i} apiBase={apiBase} />
+              ))}
+            </div>
+
+            {/* Timeline global */}
+            <Timeline />
+          </div>
+        </StoreProvider>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>

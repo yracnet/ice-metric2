@@ -1,0 +1,21 @@
+{
+    "name": "ice-engine2",
+    "private": true,
+    "version": "0.0.0",
+    "type": "module",
+    "scripts": {
+        "build": "tsc",
+        "dev": "tsx src/index.ts"
+    },
+    "devDependencies": {
+        "@types/node": "^25.5.0",
+        "glob": "^13.0.6",
+        "globals": "^17.4.0",
+        "tsx": "^4.7.0",
+        "typescript": "~5.9.3"
+    },
+    "dependencies": {
+        "ts-morph": "^27.0.2",
+        "xxhashjs": "^0.2.2"
+    }
+}

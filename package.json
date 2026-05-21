@@ -1,0 +1,13 @@
+{
+  "name": "ice-metric",
+  "version": "1.0.0",
+  "license": "MIT",
+  "private": true,
+  "workspaces": [
+    "cases",
+    "packages/engine2",
+    "packages/viewer2",
+    "packages/survey2",
+    "packages/request"
+  ]
+}

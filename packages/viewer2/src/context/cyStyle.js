@@ -1,0 +1,232 @@
+export const STYLESHEET = [
+    // ── default node (fallback) ────────────────────────────────────────────────
+    {
+        selector: "node",
+        style: {
+            label: "data(label)",
+            "text-valign": "center",
+            "text-halign": "center",
+            "font-size": "9px",
+            "text-wrap": "wrap",
+            "text-overflow": "ellipsis",
+            "text-max-width": "190px",
+            color: "#000",
+            "font-weight": "bold",
+            "background-color": "#cccccc",
+            "border-color": "#000",
+            "border-width": "2px",
+            width: "60px",
+            height: "40px",
+        },
+    },
+    // ── node types ─────────────────────────────────────────────────────────────
+    {
+        selector: 'node[type="lib"]',
+        style: {
+            shape: "rectangle",
+            "background-color": "rgba(188, 252, 194, 0.65)",
+            "font-size": "12px",
+            width: "190px",
+            height: "35px",
+            "border-color": "rgba(13, 209, 33, 0.84)",
+            "border-width": "3px",
+        },
+    },
+    {
+        selector: 'node[type="method"]',
+        style: {
+            shape: "rectangle",
+            "background-color": "rgba(247, 193, 193, 0.47)",
+            width: "190px",
+            height: "30px",
+            "border-color": "rgba(253, 89, 89, 0.5)",
+            "border-width": "2px",
+        },
+    },
+    {
+        selector: 'node[type="method-private"]',
+        style: {
+            shape: "rectangle",
+            "background-color": "rgba(230, 212, 238, 0.34)",
+            width: "190px",
+            height: "30px",
+            "font-size": "8px",
+            "border-color": "#797777",
+            "border-width": "1px",
+            "border-style": "dashed",
+        },
+    },
+    {
+        selector: 'node[type="function"]',
+        style: {
+            shape: "rectangle",
+            "background-color": "rgba(255, 255, 255, 0.7)",
+            width: "190px",
+            height: "30px",
+            "border-color": "#000",
+            "border-width": "2px",
+        },
+    },
+    {
+        selector: 'node[type="function-private"]',
+        style: {
+            shape: "rectangle",
+            "background-color": "rgba(255, 255, 255, 0.7)",
+            width: "190px",
+            height: "30px",
+            "font-size": "8px",
+            "color": "#797777",
+            "border-color": "#797777",
+            "border-width": "1px",
+            "border-style": "dashed",
+        },
+    },
+    {
+        selector: 'node[type="class"]',
+        style: {
+            shape: "pentagon",
+            "background-color": "rgba(217, 179, 232, 0.5)",
+            width: "80px",
+            height: "50px",
+            "border-color": "#000",
+            "border-width": "2px",
+        },
+    },
+    {
+        selector: 'node[type="route"]',
+        style: {
+            shape: "diamond",
+            "background-color": "rgba(253, 235, 146, 0.5)",
+            width: "90px",
+            height: "60px",
+            "border-color": "#000",
+            "border-width": "2px",
+        },
+    },
+    {
+        selector: 'node[type="pipeline"]',
+        style: {
+            shape: "circle",
+            "background-color": "rgba(245, 255, 209, 0.3)",
+            "font-size": "8px",
+            width: "45px",
+            height: "45px",
+            "border-color": "#000",
+            "border-width": "1px",
+        },
+    },
+    {
+        selector: 'node[type="router"]',
+        style: {
+            shape: "circle",
+            "background-color": "rgba(221, 221, 221, 0.5)",
+            "font-size": "10px",
+            width: "80px",
+            height: "50px",
+            "border-color": "#000",
+            "border-width": "4px",
+        },
+    },
+    {
+        selector: 'node[type="hof"]',
+        style: {
+            shape: "hexagon",
+            // "shape-polygon-points": "-1 0 -0.55 -0.9 0.7 -0.9 1 0 0.7 0.9 -0.55 0.9",
+            "background-color": "rgba(255, 215, 0, 0.6)",
+            width: "60px",
+            height: "50px",
+            "border-color": "#000",
+            "border-width": "2px",
+        },
+    },
+    // ── selected state ─────────────────────────────────────────────────────────
+    {
+        selector: "node:selected",
+        style: {
+            "border-color": "#1971c2",
+            "border-width": "3px",
+            "background-blacken": -0.15,
+            "overlay-color": "#1971c2",
+            "overlay-padding": "4px",
+            "overlay-opacity": 0.12,
+        },
+    },
+    {
+        selector: "edge:selected",
+        style: { "line-color": "#1971c2", "target-arrow-color": "#1971c2" },
+    },
+    // ── edge types ─────────────────────────────────────────────────────────────
+    {
+        selector: "edge",
+        style: {
+            "line-color": "#95A5A6",
+            "target-arrow-color": "#95A5A6",
+            "target-arrow-shape": "triangle",
+            "arrow-scale": 1.5,
+            "curve-style": "bezier",
+            width: "data(edgeWidth)",
+            label: "data(label)",
+            "font-size": "9px",
+            "text-background-color": "#fff",
+            "text-background-opacity": 1,
+            "text-background-padding": "1px",
+            "text-background-shape": "roundrectangle",
+            "text-border-opacity": 1,
+            "text-margin-y": "-7px",
+        },
+    },
+    {
+        selector: 'edge[type="call"]',
+        style: {
+            "line-color": "#95A5A6",
+            "target-arrow-color": "#95A5A6",
+            "target-arrow-shape": "triangle",
+        },
+    },
+    {
+        selector: 'edge[type="middleware"]',
+        style: {
+            "line-color": "#3498DB",
+            "target-arrow-color": "#3498DB",
+            "target-arrow-shape": "triangle",
+            "line-style": "dashed",
+        },
+    },
+    {
+        selector: 'edge[type="parameter"]',
+        style: {
+            "line-color": "#FF6B9D",
+            "target-arrow-color": "#FF6B9D",
+            "source-arrow-color": "#FF6B9D",
+            "source-arrow-shape": "triangle",
+            "line-style": "dotted",
+        },
+    },
+    {
+        selector: 'edge[type="factory"]',
+        style: {
+            "line-color": "#FFA500",
+            "target-arrow-color": "#FFA500",
+            "source-arrow-color": "#FFA500",
+            "source-arrow-shape": "triangle",
+        },
+    },
+    {
+        selector: 'edge[type="member"]',
+        style: {
+            "line-color": "rgba(186, 144, 202, 0.79)",
+            "target-arrow-color": "rgba(156, 89, 182, 0.79)",
+            "target-arrow-shape": "circle",
+            width: "1px",
+        },
+    },
+    {
+        selector: 'edge[type="unused"]',
+        style: {
+            "line-color": "#fc9e9e",
+            "line-style": "dotted",
+            "target-arrow-shape": "none",
+            "source-arrow-shape": "none",
+        },
+    },
+];

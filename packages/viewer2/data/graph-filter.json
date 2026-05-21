@@ -1,0 +1,100 @@
+{
+  "nodes": [
+    {
+      "id": "75181d06",
+      "type": "function",
+      "label": "handler2",
+      "file": "src\\case02\\handler2.ts",
+      "line": 3
+    },
+    {
+      "id": "f975b962",
+      "type": "function",
+      "label": "mw2",
+      "file": "src\\case02\\mw2.ts",
+      "line": 3
+    },
+    {
+      "id": "f34b0b49",
+      "type": "router",
+      "label": "app02",
+      "file": "src\\case02\\app02.ts",
+      "line": 5
+    },
+    {
+      "id": "17d95cb1",
+      "type": "route",
+      "label": "GET /api/case2",
+      "file": "src\\case02\\app02.ts",
+      "line": 0
+    },
+    {
+      "id": "e3cbaeda",
+      "type": "pipeline",
+      "label": "step0",
+      "file": "src\\case02\\app02.ts",
+      "line": 0
+    },
+    {
+      "id": "4795637d",
+      "type": "pipeline",
+      "label": "step1",
+      "file": "src\\case02\\app02.ts",
+      "line": 0
+    }
+  ],
+  "edges": [
+    {
+      "id": "e3cbaeda:f975b962",
+      "from": "e3cbaeda",
+      "to": "f975b962",
+      "type": "call",
+      "order": "17d95cb1:000"
+    },
+    {
+      "id": "4795637d:75181d06",
+      "from": "4795637d",
+      "to": "75181d06",
+      "type": "call",
+      "order": "17d95cb1:001"
+    },
+    {
+      "id": "17d95cb1:e3cbaeda",
+      "from": "17d95cb1",
+      "to": "e3cbaeda",
+      "type": "middleware",
+      "order": "ROOT:000"
+    },
+    {
+      "id": "e3cbaeda:4795637d",
+      "from": "e3cbaeda",
+      "to": "4795637d",
+      "type": "middleware",
+      "order": "17d95cb1:002"
+    },
+    {
+      "id": "f34b0b49:17d95cb1",
+      "from": "f34b0b49",
+      "to": "17d95cb1",
+      "type": "middleware",
+      "order": "f34b0b49:000"
+    }
+  ],
+  "roots": [
+    {
+      "id": "f34b0b49",
+      "type": "router"
+    }
+  ],
+  "metadata": {
+    "project": "D:\\work\\uargm\\UAGRM-MDEIS\\PERFIL-2026\\CASO_ESTUDIO\\ice-metric\\cases",
+    "files": 3,
+    "analysis": "2026-03-12T23:30:05.894Z"
+  },
+  "stats": {
+    "nodesCount": 6,
+    "edgesCount": 5,
+    "buildTime": 630,
+    "elementsScanned": 2
+  }
+}
